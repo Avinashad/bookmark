@@ -1,1 +1,24 @@
-<p>results works!</p>
+<main class="results">
+  <app-card class="results-card">
+
+    <div class="results-icon" aria-hidden="true">&#10003;</div>
+
+    <div class="results-heading">Bookmark saved</div>
+    <div class="results-sub">
+      Thanks for your submission. Your link has been added to the list.
+    </div>
+
+    <div class="results-url-box" *ngIf="submittedUrl">
+      <a [href]="submittedUrl" target="_blank" rel="noopener noreferrer">
+        {{ submittedUrl }}
+      </a>
+    </div>
+
+    <p class="results-sub" *ngIf="!submittedUrl">
+      Your bookmark was saved &mdash; return to the overview to see it.
+    </p>
+
+    <a class="btn-back" routerLink="/">&#8592; Back to bookmarks</a>
+
+  </app-card>
+</main>

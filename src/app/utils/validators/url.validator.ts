@@ -4,7 +4,12 @@ import { from, Observable, of } from 'rxjs';
 import { catchError, finalize, map } from 'rxjs/operators';
 
 
-const URL_REGEX = /^https?:\/\/(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}(?::\d{1,5})?(?:[/?#][^\s]*)?$/;
+const URL_REGEX = new RegExp(
+  '^https?:\\/\\/' +
+  '(?!www\\.[a-zA-Z0-9-]+([/?#]|$))' +
+  '(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}' +
+  '([/?#][^\\s]*)?$'
+);
 
 export const urlFormatValidator: ValidatorFn = (
   control: AbstractControl

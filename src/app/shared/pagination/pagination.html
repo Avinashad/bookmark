@@ -1,0 +1,21 @@
+<nav class="pagination" aria-label="Pagination" *ngIf="totalPages() > 1">
+
+  <button class="pg-btn" [class.pg-btn--disabled]="isPrevDisabled()"
+    [disabled]="isPrevDisabled()" (click)="prev()" aria-label="Previous page">
+    &#8592;
+  </button>
+
+  <button
+    *ngFor="let page of pages()"
+    class="pg-btn"
+    [class.pg-btn--active]="page === currentPage()"
+    [attr.aria-current]="page === currentPage() ? 'page' : null"
+    (click)="goToPage(page)"
+  >{{ page }}</button>
+
+  <button class="pg-btn" [class.pg-btn--disabled]="isNextDisabled()"
+    [disabled]="isNextDisabled()" (click)="next()" aria-label="Next page">
+    &#8594;
+  </button>
+
+</nav>

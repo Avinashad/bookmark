@@ -1,0 +1,25 @@
+<li
+  class="bookmark-row"
+  [class.bookmark-row--editing]="isEditing()"
+>
+  <a class="bm-url" [href]="bookmark().url" target="_blank" rel="noopener noreferrer">
+    {{ bookmark().url }}
+  </a>
+  <span class="bm-label" *ngIf="bookmark().label">{{ bookmark().label }}</span>
+
+  <span class="bm-date">{{ bookmark().createdAt | date:'d MMM yyyy' }}</span>
+
+  <div class="bm-actions">
+    <button
+      class="btn-sm"
+      [class.btn-sm--editing]="isEditing()"
+      (click)="editRequested.emit(bookmark())"
+      [attr.aria-label]="'Edit ' + bookmark().label"
+    >{{ isEditing() ? 'Editing' : 'Edit' }}</button>
+    <button
+      class="btn-sm btn-sm--danger"
+      (click)="deleteRequested.emit(bookmark().id)"
+      [attr.aria-label]="'Delete ' + bookmark().label"
+    >Delete</button>
+  </div>
+</li>

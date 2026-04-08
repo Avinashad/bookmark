@@ -3,6 +3,12 @@
   <div class="page-sub">Add and manage your saved links</div>
 
   <app-bookmark-form
+    [editTarget]="editTarget()"
+    (editComplete)="onEditComplete()"
   ></app-bookmark-form>
 
+  <app-bookmark-list
+    [editingId]="editingId()"
+    (editRequested)="onEditRequested($event)"
+  ></app-bookmark-list>
 </main>

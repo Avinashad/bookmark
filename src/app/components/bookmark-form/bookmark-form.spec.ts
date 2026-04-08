@@ -1,4 +1,4 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { BookmarkForm } from './bookmark-form';
 import { BookmarkService } from '../../services/bookmark.service';
@@ -11,7 +11,13 @@ describe('BookmarkForm', () => {
   let router: Router;
 
   beforeEach(async () => {
-    localStorage.clear();
+    const store: Record<string, string> = {};
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store[k] ?? null,
+      setItem: (k: string, v: string) => { store[k] = v; },
+      removeItem: (k: string) => { delete store[k]; },
+      clear: () => { for (const k of Object.keys(store)) delete store[k]; },
+    });
     await TestBed.configureTestingModule({
       imports: [BookmarkForm],
       providers: [provideRouter(routes)],
@@ -22,6 +28,10 @@ describe('BookmarkForm', () => {
     service = TestBed.inject(BookmarkService);
     router = TestBed.inject(Router);
     await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('should create', () => {
@@ -50,32 +60,38 @@ describe('BookmarkForm', () => {
   });
 
   it('onSubmit does nothing when form is invalid', () => {
-    vi.spyOn(service, 'createBookmark');
+    vi.spyOn(service, 'add');
     component.form.setValue({ url: '', label: '' });
     component.onSubmit();
-    expect(service.createBookmark).not.toHaveBeenCalled();
+    expect(service.add).not.toHaveBeenCalled();
   });
 
-  it('onSubmit calls createBookmark and navigates to /results when form is valid', fakeAsync(() => {
-    vi.spyOn(service, 'createBookmark');
+  it('onSubmit calls add and navigates to /results when form is valid', () => {
+    vi.spyOn(service, 'add');
     vi.spyOn(router, 'navigate');
     component.form.setValue({ url: 'https://example.com', label: 'Example' });
     component.onSubmit();
-    expect(service.createBookmark).toHaveBeenCalledWith('https://example.com', 'Example');
-    expect(router.navigate).toHaveBeenCalledWith(['/results']);
-  }));
+    expect(service.add).toHaveBeenCalledWith('https://example.com', 'Example');
+    expect(router.navigate).toHaveBeenCalledWith(['/results'], { state: { url: 'https://example.com' } });
+  });
 
-  it('sets urlDuplicate error after debounce when URL is already bookmarked', fakeAsync(() => {
-    service.createBookmark('https://example.com', 'Existing');
+  it('sets urlDuplicate error after debounce when URL is already bookmarked', async () => {
+    vi.useFakeTimers();
+    service.add('https://example.com', 'Existing');
     component.urlControl.setValue('https://example.com');
-    tick(500);
+    vi.advanceTimersByTime(500);
+    await fixture.whenStable();
+    vi.useRealTimers();
     expect(component.urlControl.hasError('urlDuplicate')).toBe(true);
-  }));
+  });
 
-  it('clears urlUnreachable signal when URL changes', fakeAsync(() => {
+  it('clears urlUnreachable signal when URL changes', async () => {
+    vi.useFakeTimers();
     component.urlUnreachable.set(true);
     component.urlControl.setValue('https://new-url.com');
-    tick(500);
+    vi.advanceTimersByTime(500);
+    await fixture.whenStable();
+    vi.useRealTimers();
     expect(component.urlUnreachable()).toBe(false);
-  }));
+  });
 });

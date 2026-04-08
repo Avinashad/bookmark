@@ -1,35 +1,42 @@
 <app-card class="form-card">
+
+  <!-- Edit mode banner -->
+  <div class="edit-banner" *ngIf="isEditMode()">
+    &#9998; Editing bookmark &mdash; make your changes and save
+  </div>
+
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <div class="form-row">
       <!-- URL -->
       <div class="field">
-          <label class="field-label" for="url">URL</label>
-          <div class="input-wrap">
-            <input
-              id="url"
-              type="url"
-              class="field-input"
-              [class.field-input--error]="urlControl.invalid && urlControl.dirty"
-              formControlName="url"
-              placeholder="https://example.com"
-              autocomplete="off"
-            />
-            <!-- Spinner — shown while async validator is running or debouncing -->
-            <span class="input-suffix" *ngIf="urlChecking()" aria-label="Checking">
-              <span class="spinner"></span>
-            </span>
-          </div>
-          <span class="field-hint" *ngIf="urlChecking()">Checking URL&hellip;</span>
-          <span class="field-error" role="alert"
-            *ngIf="urlControl.dirty && !urlChecking() && urlControl.errors">
-            <ng-container *ngIf="urlControl.errors!['required']">Enter a URL.</ng-container>
-            <ng-container *ngIf="urlControl.errors!['invalidUrl']">Enter a valid URL starting with https:// or http://, e.g. https://example.com</ng-container>
-            <ng-container *ngIf="urlControl.errors!['urlDuplicate']">This URL is already bookmarked.</ng-container>
+        <label class="field-label" for="url">URL</label>
+        <div class="input-wrap">
+          <input
+            id="url"
+            type="url"
+            class="field-input"
+            [class.field-input--error]="urlControl.invalid && urlControl.dirty"
+            formControlName="url"
+            placeholder="https://example.com"
+            autocomplete="off"
+          />
+          <span class="input-suffix" *ngIf="urlChecking()" aria-label="Checking">
+            <span class="spinner"></span>
           </span>
-          <span class="field-warning" role="alert"
-            *ngIf="urlControl.dirty && !urlChecking() && urlUnreachable()">
-            URL could not be reached, but you can still add it.
-          </span>
+        </div>
+        <span class="field-hint" *ngIf="urlChecking()">Checking URL&hellip;</span>
+        <span class="field-error" role="alert"
+          *ngIf="urlControl.dirty && !urlChecking() && urlControl.errors">
+          <ng-container *ngIf="urlControl.errors!['required']">Enter a URL.</ng-container>
+          <ng-container *ngIf="urlControl.errors!['invalidUrl']">
+            Enter a valid URL starting with https:// or http://, e.g. https://example.com
+          </ng-container>
+          <ng-container *ngIf="urlControl.errors!['urlDuplicate']">This URL is already bookmarked.</ng-container>
+        </span>
+        <span class="field-warning" role="alert"
+          *ngIf="urlControl.dirty && !urlChecking() && urlUnreachable()">
+          URL could not be reached, but you can still add it.
+        </span>
       </div>
 
       <!-- Label -->
@@ -50,18 +57,24 @@
         </span>
       </div>
 
-      <!-- Submit -->
+      <!-- Submit / Cancel -->
       <div class="field field--actions">
         <label class="field-label">&nbsp;</label>
         <div class="actions-row">
           <button
+            *ngIf="isEditMode()"
+            type="button"
+            class="btn-cancel"
+            (click)="onCancel()"
+          >Cancel</button>
+          <button
             type="submit"
             class="btn-submit"
             [disabled]="form.invalid || urlChecking()"
-          >Add bookmark</button>
+          >{{ isEditMode() ? 'Save changes' : 'Add bookmark' }}</button>
         </div>
       </div>
-      
+
     </div>
   </form>
 </app-card>

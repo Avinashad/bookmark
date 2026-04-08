@@ -3,19 +3,30 @@ import { BookmarkService } from './bookmark.service';
 
 describe('BookmarkService', () => {
   let service: BookmarkService;
+  let store: Record<string, string>;
 
   beforeEach(() => {
-    localStorage.clear();
+    store = {};
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store[k] ?? null,
+      setItem: (k: string, v: string) => { store[k] = v; },
+      removeItem: (k: string) => { delete store[k]; },
+      clear: () => { for (const k of Object.keys(store)) delete store[k]; },
+    });
     TestBed.configureTestingModule({});
     service = TestBed.inject(BookmarkService);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('starts with no bookmarks when storage is empty', () => {
     expect(service.bookmarks()).toEqual([]);
   });
 
-  it('createBookmark adds a bookmark and persists it', () => {
-    service.createBookmark('https://example.com', 'Example');
+  it('add adds a bookmark and persists it', () => {
+    service.add('https://example.com', 'Example');
     const bookmarks = service.bookmarks();
     expect(bookmarks.length).toBe(1);
     expect(bookmarks[0].url).toBe('https://example.com');
@@ -23,9 +34,9 @@ describe('BookmarkService', () => {
     expect(JSON.parse(localStorage.getItem('my_bookmarks')!).length).toBe(1);
   });
 
-  it('createBookmark prepends new bookmarks', () => {
-    service.createBookmark('https://first.com', 'First');
-    service.createBookmark('https://second.com', 'Second');
+  it('add prepends new bookmarks', () => {
+    service.add('https://first.com', 'First');
+    service.add('https://second.com', 'Second');
     expect(service.bookmarks()[0].url).toBe('https://second.com');
   });
 
@@ -34,12 +45,12 @@ describe('BookmarkService', () => {
   });
 
   it('isDuplicate returns true when URL is already bookmarked', () => {
-    service.createBookmark('https://example.com', 'Example');
+    service.add('https://example.com', 'Example');
     expect(service.isDuplicate('https://example.com')).toBe(true);
   });
 
   it('isDuplicate is case-sensitive', () => {
-    service.createBookmark('https://example.com', 'Example');
+    service.add('https://example.com', 'Example');
     expect(service.isDuplicate('https://EXAMPLE.COM')).toBe(false);
   });
 
