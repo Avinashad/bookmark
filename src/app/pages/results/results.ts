@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-results',
-  imports: [],
+  standalone: true,
   templateUrl: './results.html',
   styleUrl: './results.scss',
 })
-export class Results {}
+export class ResultsComponent {}

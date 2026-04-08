@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
-import { Overview } from './pages/overview/overview';
-import { Results } from './pages/results/results';
+import { OverviewComponent } from './pages/overview/overview';
+import { ResultsComponent } from './pages/results/results';
 
 export const routes: Routes = [
     {
-        path: '', component: Overview
+        path: '', component: OverviewComponent
     },
     {
-        path:'results', component: Results
+        path:'results', component: ResultsComponent
     },
     { path: '**', redirectTo: '' }
 ];

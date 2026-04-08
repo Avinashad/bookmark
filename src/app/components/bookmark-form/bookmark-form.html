@@ -1,1 +1,67 @@
-<p>bookmark-form works!</p>
+<app-card class="form-card">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <!-- URL -->
+      <div class="field">
+          <label class="field-label" for="url">URL</label>
+          <div class="input-wrap">
+            <input
+              id="url"
+              type="url"
+              class="field-input"
+              [class.field-input--error]="urlControl.invalid && urlControl.dirty"
+              formControlName="url"
+              placeholder="https://example.com"
+              autocomplete="off"
+            />
+            <!-- Spinner — shown while async validator is running or debouncing -->
+            <span class="input-suffix" *ngIf="urlChecking()" aria-label="Checking">
+              <span class="spinner"></span>
+            </span>
+          </div>
+          <span class="field-hint" *ngIf="urlChecking()">Checking URL&hellip;</span>
+          <span class="field-error" role="alert"
+            *ngIf="urlControl.dirty && !urlChecking() && urlControl.errors">
+            <ng-container *ngIf="urlControl.errors!['required']">Enter a URL.</ng-container>
+            <ng-container *ngIf="urlControl.errors!['invalidUrl']">Enter a valid URL starting with https:// or http://, e.g. https://example.com</ng-container>
+            <ng-container *ngIf="urlControl.errors!['urlDuplicate']">This URL is already bookmarked.</ng-container>
+          </span>
+          <span class="field-warning" role="alert"
+            *ngIf="urlControl.dirty && !urlChecking() && urlUnreachable()">
+            URL could not be reached, but you can still add it.
+          </span>
+      </div>
+
+      <!-- Label -->
+      <div class="field field--label">
+        <label class="field-label" for="label">Label <span class="optional">(optional)</span></label>
+        <input
+          id="label"
+          type="text"
+          class="field-input"
+          [class.field-input--error]="labelControl.invalid && labelControl.dirty"
+          formControlName="label"
+          placeholder="My site"
+          autocomplete="off"
+        />
+        <span class="field-error" role="alert"
+          *ngIf="labelControl.dirty && labelControl.errors?.['maxlength']">
+          Label must be 50 characters or fewer.
+        </span>
+      </div>
+
+      <!-- Submit -->
+      <div class="field field--actions">
+        <label class="field-label">&nbsp;</label>
+        <div class="actions-row">
+          <button
+            type="submit"
+            class="btn-submit"
+            [disabled]="form.invalid || urlChecking()"
+          >Add bookmark</button>
+        </div>
+      </div>
+      
+    </div>
+  </form>
+</app-card>

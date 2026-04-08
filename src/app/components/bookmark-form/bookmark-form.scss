@@ -1,0 +1,94 @@
+app-card.form-card {
+  display: block;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+
+  .form-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+
+    &--label { flex: 0 0 180px; }
+
+    &--actions {
+      flex: 0 0 auto;
+      justify-content: flex-end;
+    }
+
+    &-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+
+      .optional { font-weight: 400; }
+    }
+
+    &-input {
+      width: 100%;
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: var(--border-radius-lg);
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--color-text-primary);
+      background: var(--color-background-primary);
+      outline: none;
+      font-family: var(--font-sans);
+
+      &::placeholder { color: var(--color-text-tertiary); }
+      &:focus { border-color: var(--color-border-primary); }
+      &--error { border-color: var(--color-error); }
+    }
+
+    &-error {
+      font-size: 11px;
+      color: var(--color-error-text);
+    }
+
+    &-warning {
+      font-size: 11px;
+      color: var(--color-warning-text, #b45309);
+    }
+
+    &-hint {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .input-wrap {
+    position: relative;
+
+    .field-input { padding-right: 30px; }
+
+    .input-suffix {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      pointer-events: none;
+    }
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid var(--color-border-secondary);
+    border-top-color: var(--color-text-secondary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
