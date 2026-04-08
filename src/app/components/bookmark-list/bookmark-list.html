@@ -1,0 +1,32 @@
+<section class="bookmark-list">
+
+  <div class="list-header">
+    <span class="list-title">Saved links</span>
+    <span class="list-count" *ngIf="bookmarks().length">
+      {{ bookmarks().length }} bookmark{{ bookmarks().length === 1 ? '' : 's' }}
+      &middot; page {{ currentPage() }} of {{ totalPages() }}
+    </span>
+  </div>
+
+  <p class="list-empty" *ngIf="bookmarks().length === 0">
+    No bookmarks yet. Add your first link above.
+  </p>
+
+  <ul class="list" *ngIf="bookmarks().length > 0" role="list">
+    <app-bookmark-item
+      *ngFor="let bookmark of paged()"
+      [bookmark]="bookmark"
+      [editingId]="editingId()"
+      (editRequested)="onEdit($event)"
+      (deleteRequested)="onDelete($event)"
+    ></app-bookmark-item>
+  </ul>
+
+  <app-pagination
+    *ngIf="totalPages() > 1"
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    (pageChange)="onPageChange($event)"
+  ></app-pagination>
+
+</section>

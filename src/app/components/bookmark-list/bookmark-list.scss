@@ -1,0 +1,39 @@
+.bookmark-list {
+  margin-top: 8px;
+
+  .list-header {
+    align-items: baseline;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    .list-title {
+      color: var(--color-text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .list-count {
+      color: var(--color-text-tertiary);
+      font-size: 11px;
+    }
+  }
+
+  .list-empty {
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+    padding: 24px 0;
+    text-align: center;
+  }
+
+  .list {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-lg);
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+}

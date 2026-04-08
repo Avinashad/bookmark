@@ -1,0 +1,37 @@
+.pagination {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  padding: 16px 0 4px;
+}
+
+.pg-btn {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  transition: background 0.1s;
+
+  &:hover:not(:disabled) { background: var(--color-background-secondary, #f5f5f5); }
+
+  &--active {
+    background: var(--color-border-primary);
+    border-color: var(--color-border-primary);
+    color: #fff;
+    font-weight: 600;
+
+    &:hover { background: var(--color-border-primary); }
+  }
+
+  &--disabled,
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
